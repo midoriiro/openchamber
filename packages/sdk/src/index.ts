@@ -844,3 +844,5 @@ export type {
   SurfaceTextEvent,
   SurfaceWheelEvent,
 } from './service-surface.ts';
+
+export type { CodePosition, CodeLocation, CodeIntelligenceContext, CodeIntelligenceProvider } from './code-intelligence.ts';
