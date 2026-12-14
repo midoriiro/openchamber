@@ -27,6 +27,7 @@ export const requestedGuestCapabilities = (
   if (guestActionsNeedConversation(contributes.actions)) declared.add('conversation');
   if (contributes.service) declared.add('service');
   if (serviceProvides(contributes.service, 'opencode')) declared.add('opencode');
+  if (serviceProvides(contributes.service, 'code-intelligence')) declared.add('files');
   if (contributes.integration) declared.add('network');
   if (contributes.filesystem && contributes.filesystem.length > 0) declared.add('filesystem');
   if (contributes.origins && contributes.origins.length > 0) declared.add('origins');
