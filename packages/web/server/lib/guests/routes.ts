@@ -22,7 +22,6 @@ import {
   guestToolLinkSettingIds,
   isGuestRequestPath,
   requestedGuestCapabilities,
-  readCodeDefinitionRequest,
   resolveIntegrationAuth,
 } from '@openchamber/sdk';
 
@@ -42,7 +41,6 @@ import { readInstallFolders, readUploadFolders, registerGuestAvailabilityRoutes 
 import { guestMarks, mayGuestShowMarks } from './marks.js';
 import { createGuestPackageWatch } from './package-watch.js';
 import { runGuestFileOperation } from './files.js';
-import { CodeIntelligenceError, requestCodeDefinition } from './code-intelligence.js';
 import { createGuestFrameGrants } from './frame-grants.js';
 import { injectGuestAssetTokens, parseGuestUrlToken } from './html-tokens.js';
 import { injectGuestDocumentStyles } from './html-styles.js';
@@ -769,22 +767,6 @@ export const registerGuestRoutes = (app: Application, {
       }
       console.error('Failed to proxy guest request:', error);
       res.status(500).json({ error: 'Failed to proxy guest request' });
-    }
-  });
-
-  app.post('/api/guests/:id/code-intelligence/definition', express.json({ limit: '1mb' }), async (req, res) => {
-    try {
-      const guest = await loadGuest(req.params.id);
-      if (!guest) return res.status(404).json({ error: 'not-found' });
-      const request = readCodeDefinitionRequest(req.body);
-      if (!request) return res.status(400).json({ error: 'invalid-request' });
-      const { directory } = await resolveOptionalProjectDirectory(req);
-      if (!directory) return res.status(400).json({ error: 'no-directory' });
-      return res.json(await requestCodeDefinition(guest, directory, request, persistPath));
-    } catch (error) {
-      if (error instanceof CodeIntelligenceError) return res.status(error.status).json({ error: error.message });
-      if (error instanceof GuestServiceError) return sendServiceRequestFailure(res, error);
-      return res.status(500).json({ error: 'code-intelligence-failed' });
     }
   });
 

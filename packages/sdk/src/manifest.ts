@@ -279,7 +279,7 @@ export type PublicSocketBinding = {
   override: string | null;
 };
 
-export const GUEST_SERVICE_PROVIDES = ['browser', 'source-control', 'notifications', 'tracker', 'quota', 'opencode', 'code-intelligence'] as const;
+export const GUEST_SERVICE_PROVIDES = ['browser', 'source-control', 'notifications', 'tracker', 'quota', 'opencode'] as const;
 export type GuestServiceProvides = (typeof GUEST_SERVICE_PROVIDES)[number];
 
 export const SOURCE_CONTROL_GUEST_ID_MAX = 28;

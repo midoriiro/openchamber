@@ -1,5 +1,3 @@
-export { CODE_INTELLIGENCE_PATH, CODE_INTELLIGENCE_TEXT_MAX, isCodeIntelligencePath, isCodePositionInText, readCodeDefinitionRequest, readCodeDefinitionResult } from './code-intelligence.ts';
-export type { CodePosition, CodeRange, CodeLocation, CodeDefinitionRequest, CodeDefinitionServiceRequest, CodeDefinitionResult } from './code-intelligence.ts';
 export { OPENCHAMBER_SDK_API_VERSION, OPENCHAMBER_SDK_CHANNEL, OPENCHAMBER_SDK_MANIFEST_API_VERSIONS } from './api-version.ts';
 export { GUEST_SCROLLBAR_CSS, GUEST_SCROLLBAR_SCRIPT } from './scrollbar-style.ts';
 export { guestFramePolicy } from './frame-policy.ts';
@@ -846,3 +844,5 @@ export type {
   SurfaceTextEvent,
   SurfaceWheelEvent,
 } from './service-surface.ts';
+
+export type { CodePosition, CodeLocation, CodeIntelligenceContext, CodeIntelligenceProvider } from './code-intelligence.ts';

@@ -19,7 +19,6 @@ import { importLinks, resolveRelativeImport } from '@/lib/codemirror/importLinks
 import { indentGuides } from '@/lib/codemirror/indentGuides';
 import { isLintedJsonPath, jsonSyntaxLint } from '@/lib/codemirror/jsonSyntaxLint';
 import { stickyScope } from '@/lib/codemirror/stickyScope';
-import { useCodeIntelligence } from '@/lib/guests/code-intelligence';
 import { gitBaselineTarget } from '../gitBaselineTarget';
 import { type useFileComments } from './useFileComments';
 import { type useFileLanguage } from './useFileLanguage';
@@ -75,7 +74,6 @@ export function useFileEditorExtensions({ editor, fileComments, fileLanguage, mo
   const { currentDirectory, panelRoot, root } = scope;
   const { selectedFile } = tabs;
   const { currentTheme, darkTheme, lightTheme } = themes;
-  const codeIntelligence = useCodeIntelligence(root, panelRoot, selectedFile?.path, editorViewRef);
 
   const editorFontSize = useUIStore((state) => state.editorFontSize);
   // SAFETY: CSS custom properties are valid inline styles; React's type lists only standard ones.
@@ -213,7 +211,6 @@ export function useFileEditorExtensions({ editor, fileComments, fileLanguage, mo
       bracketAids(),
       indentGuides(),
       importLinksExtension,
-      codeIntelligence,
       codeSelectionComment.extension,
     );
     if (isLintedJsonPath(selectedFile.path)) {
@@ -241,7 +238,7 @@ export function useFileEditorExtensions({ editor, fileComments, fileLanguage, mo
       }));
     }
     return extensions;
-  }, [currentTheme, selectedFile?.path, staticLanguageExtension, dynamicLanguageExtension, wrapLines, isMobile, nudgeEditorSelectionAboveKeyboard, editorFontSize, pinPreviewOnEditExtension, fileEditorKeymap, t, importLinksExtension, codeIntelligence, codeSelectionComment.extension]);
+  }, [currentTheme, selectedFile?.path, staticLanguageExtension, dynamicLanguageExtension, wrapLines, isMobile, nudgeEditorSelectionAboveKeyboard, editorFontSize, pinPreviewOnEditExtension, fileEditorKeymap, t, importLinksExtension, codeSelectionComment.extension]);
 
   const pierreTheme = React.useMemo(
     () => ({ light: ensurePierreThemeRegistered(lightTheme), dark: ensurePierreThemeRegistered(darkTheme) }),
