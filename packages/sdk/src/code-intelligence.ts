@@ -12,7 +12,6 @@ export interface CodeLocation {
 export interface CodeIntelligenceContext {
   directory: string;
   path: string;
-  languageId: string;
   text: string;
   position: CodePosition;
 }
