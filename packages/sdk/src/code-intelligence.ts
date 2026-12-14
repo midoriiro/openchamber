@@ -5,13 +5,14 @@ export type CodePosition = {
 };
 
 export type CodeLocation = {
-  path: string;
+  /** Absolute path to the file. */
+  filePath: string;
   position: CodePosition;
 };
 
 export type CodeIntelligenceContext = {
-  directory: string;
-  path: string;
+  /** Absolute path to the file. */
+  filePath: string;
   position: CodePosition;
 };
 

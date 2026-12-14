@@ -10,8 +10,8 @@ export function createCodeIntelligenceRegistry() {
     unregister(provider: CodeIntelligenceProvider): void {
       providers.delete(provider);
     },
-    resolve(path: string): CodeIntelligenceProvider[] {
-      const fileName = (path.split(/[\\/]/).pop() ?? '').toLowerCase();
+    resolve(filePath: string): CodeIntelligenceProvider[] {
+      const fileName = (filePath.split(/[\\/]/).pop() ?? '').toLowerCase();
       return [...providers].filter((provider) => provider.supportedFileExtensions().some(
         (extension) => extension.length > 1 && extension.startsWith('.') && fileName.endsWith(extension.toLowerCase()),
       ));
