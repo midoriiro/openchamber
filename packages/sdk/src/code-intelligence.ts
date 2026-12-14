@@ -17,5 +17,6 @@ export interface CodeIntelligenceContext {
 }
 
 export interface CodeIntelligenceProvider {
+  supportsFile(path: string): boolean;
   definition(context: CodeIntelligenceContext): Promise<CodeLocation[]>;
 }
