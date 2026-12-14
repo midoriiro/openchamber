@@ -17,6 +17,6 @@ export interface CodeIntelligenceContext {
 }
 
 export interface CodeIntelligenceProvider {
-  supportsFile(path: string): boolean;
+  supportedFileExtensions(): readonly string[];
   definition(context: CodeIntelligenceContext): Promise<CodeLocation[]>;
 }
