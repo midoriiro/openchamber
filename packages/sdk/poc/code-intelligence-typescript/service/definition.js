@@ -17,7 +17,8 @@ export function findDefinitions(request) {
   const require = createRequire(path.join(directory, 'package.json'));
   let ts;
   try { ts = require('typescript'); }
-  catch { throw new Error('Install TypeScript in the project to use this provider.'); }
+  catch { throw new Error('Install TypeScript with the JavaScript LanguageService API in the project (for example TypeScript 5.x).'); }
+  if (typeof ts.createLanguageService !== 'function') throw new Error('The project TypeScript package does not expose the JavaScript LanguageService API.');
 
   const nearest = ts.findConfigFile(path.dirname(file), ts.sys.fileExists, 'tsconfig.json')
     ?? ts.findConfigFile(path.dirname(file), ts.sys.fileExists, 'jsconfig.json');
